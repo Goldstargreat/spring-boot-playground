@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.di;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.di;
 
 import org.springframework.stereotype.Component;
 

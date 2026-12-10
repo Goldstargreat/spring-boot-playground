@@ -1,5 +1,9 @@
 package com.example.demo;
 
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
+@Component("dripCoffeeMachine")
 public class DripCoffeeMachine implements CoffeeMachine
 {
     @Override

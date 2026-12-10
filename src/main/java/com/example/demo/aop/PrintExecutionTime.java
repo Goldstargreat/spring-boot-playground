@@ -5,10 +5,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-    @Target(ElementType.METHOD) // 이 어노테이션을 사용할 수 있는 대상이 메서드
-    @Retention(RetentionPolicy.RUNTIME) //'실행 단계'에서 적용하는 어노테이션
-    public @interface PrintExecutionTime // 이 클라스의 이름이 어노테이션으로 사용된다
+    @Target(ElementType.METHOD) // 메서드에만 붙일 수 있다
+    @Retention(RetentionPolicy.RUNTIME) // 앱이 실행되는 동안에도 남아있음
+    public @interface PrintExecutionTime //
     {
 
     }
+
+    // 스티커(어노테이션) 만들기
 

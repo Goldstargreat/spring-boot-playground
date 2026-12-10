@@ -2,10 +2,10 @@ package com.example.demo.aop;
 
 import org.springframework.stereotype.Component;
 
-@Component
+@Component // 스프링이 이 객체를 만들어서 관리함
 public class Pi
 {
-    @PrintExecutionTime
+    @PrintExecutionTime // 이 메서드는 시간을 측정하세요
     double calculate(int points)
     {
         int circle = 0;

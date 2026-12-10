@@ -9,9 +9,6 @@ public class DemoApplication
 {
     public static void main(String[] args)
     {
-        ConfigurableApplicationContext ctx = SpringApplication.run(DemoApplication.class, args);
-
-        CoffeeMaker coffeeMaker = ctx.getBean(CoffeeMaker.class);
-        coffeeMaker.makeCoffee();
+        SpringApplication.run(DemoApplication.class, args);
     }
 }

@@ -44,5 +44,5 @@ tasks.named('test') {
 }
 
 springBoot {
-    mainClass = 'com.example.demo.Main'
+    mainClass = 'com.example.demo.DemoApplication'
 }

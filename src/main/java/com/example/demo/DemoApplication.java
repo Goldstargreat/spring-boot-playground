@@ -1,13 +1,17 @@
 package com.example.demo;
 
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
 
+@SpringBootApplication
 public class DemoApplication
 {
     public static void main(String[] args)
     {
-        ClassPathXmlApplicationContext ctx = new ClassPathXmlApplicationContext("beans.xml");
+        ConfigurableApplicationContext ctx = SpringApplication.run(DemoApplication.class, args);
 
-        ctx.close();
+        CoffeeMaker coffeeMaker = ctx.getBean(CoffeeMaker.class);
+        coffeeMaker.makeCoffee();
     }
 }

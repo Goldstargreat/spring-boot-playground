@@ -21,7 +21,7 @@ public class MemberController
     @PostMapping
     // POST /api/members 요청을 이 메서드가 처리
     public Member post(@RequestBody Member member)
-    // @RequestBody: 클라이언트가 보낸 요청본문으로부터 Member 객체를 만들어 컨트롤러의 파리미터로 전달
+    // @RequestBody: 클라이언트가 보낸 요청본문으로부터 Member 객체를 만들어 컨트롤러의 파라미터로 전달
     {
         return memberRepository.save(member);
         // DB에 INSERT → id가 채워진 회원을 반환 → JSON으로 응답

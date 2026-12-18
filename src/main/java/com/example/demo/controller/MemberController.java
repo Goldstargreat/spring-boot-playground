@@ -8,15 +8,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController // HTTP 요청을 받는 컨트롤러, 반환값을 JSON으로 응답
 @RequestMapping("/api/members")
+// 이 컨트롤러의 기본 주소 → 모든 메서드가 /api/members로 시작
 @RequiredArgsConstructor
+// 롬복: final 필드를 받는 생성자 자동 생성 → 스프링이 리포지토리를 주입
 public class MemberController
 {
     private final MemberRepository memberRepository;
+    // DB 저장·조회를 맡는 리포지토리 (생성자로 주입받음)
 
     @PostMapping
-    public Member post(@RequestBody Member member) {
+    // POST /api/members 요청을 이 메서드가 처리
+    public Member post(@RequestBody Member member)
+    // @RequestBody: 클라이언트가 보낸 요청본문으로부터 Member 객체를 만들어 컨트롤러의 파리미터로 전달
+    {
         return memberRepository.save(member);
+        // DB에 INSERT → id가 채워진 회원을 반환 → JSON으로 응답
     }
 }

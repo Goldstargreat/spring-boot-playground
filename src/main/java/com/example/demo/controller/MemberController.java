@@ -33,15 +33,9 @@ public class MemberController
     }
 
     @GetMapping
-    public List<Member> getAll()
+    public List<MemberResponse> getAll()
     {
-        return memberRepository.findAll();
-    }
-
-    @GetMapping("/{id}")
-    public Member get(@PathVariable("id") Long id)
-    {
-        return memberRepository.findById(id).orElse(null);
+        return memberService.findAll();
     }
 
     @PutMapping("{id}")
@@ -69,5 +63,9 @@ public class MemberController
     public void delete(@PathVariable("id") Long id)
     {
         memberRepository.deleteById(id);
+    }
+    @GetMapping("/{id}")
+    public MemberResponse get(@PathVariable("id") Long id) {
+        return memberService.findById(id);
     }
 }

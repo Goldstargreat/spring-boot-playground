@@ -3,10 +3,9 @@ package com.example.demo.controller;
 import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController // HTTP 요청을 받는 컨트롤러, 반환값을 JSON으로 응답
 @RequestMapping("/api/members")
@@ -25,5 +24,15 @@ public class MemberController
     {
         return memberRepository.save(member);
         // DB에 INSERT → id가 채워진 회원을 반환 → JSON으로 응답
+    }
+    @GetMapping
+    public List<Member> getAll()
+    {
+        return memberRepository.findAll();
+    }
+    @GetMapping("/{id}")
+    public Member get(@PathVariable("id") Long id)
+    {
+        return memberRepository.findById(id).orElse(null);
     }
 }

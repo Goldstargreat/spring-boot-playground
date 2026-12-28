@@ -38,34 +38,27 @@ public class MemberController
         return memberService.findAll();
     }
 
-    @PutMapping("{id}")
-    public Member put(@PathVariable("id") Long id, @RequestBody Member member)
-    {
-        member.setId(id);
-        return memberRepository.save(member);
-    }
 
-    @PatchMapping("{id}")
-    public Member patch(@PathVariable("id") Long id, @RequestBody Member patch)
-    {
-        Member member = memberRepository.findById(id).orElse(null);
-        if (member != null) // 회원을 찾았을 때만 {} 실행
-        {
-            if(patch.getName() != null) member.setName(patch.getName());
-            if(patch.getEmail() != null) member.setEmail(patch.getEmail());
-            if(patch.getAge() != null) member.setAge(patch.getAge());
-            memberRepository.save(member);
-        }
-        return member;
-    }
+   @PatchMapping("/{id}")
+   public MemberResponse patch(@PathVariable("id") Long id,
+                               @RequestBody MemberRequest memberRequest)
+   {
+       return memberService.patch(id, memberRequest);
+   }
 
     @DeleteMapping("{id}")
     public void delete(@PathVariable("id") Long id)
     {
-        memberRepository.deleteById(id);
+        memberService.deleteById(id);
     }
     @GetMapping("/{id}")
-    public MemberResponse get(@PathVariable("id") Long id) {
+    public MemberResponse get(@PathVariable("id") Long id)
+    {
         return memberService.findById(id);
+    }
+    @PutMapping("/{id}")
+    public MemberResponse put(@PathVariable("id") Long id, @RequestBody
+                              MemberRequest memberRequest) {
+        return memberService.update(id, memberRequest);
     }
 }

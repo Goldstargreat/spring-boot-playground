@@ -5,7 +5,6 @@ import com.example.demo.dto.MemberResponse;
 import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import com.example.demo.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 

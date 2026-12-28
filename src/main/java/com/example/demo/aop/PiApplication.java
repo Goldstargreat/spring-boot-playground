@@ -5,7 +5,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
-@Component
+// @Component
 public class PiApplication implements ApplicationRunner {
     @Autowired
     private Pi pi; // 스프링이 pi 객체를 넣어

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
+// @Component
 public class CoffeeMaker {
     @Autowired
     private List<CoffeeMachine> coffeeMachines;
